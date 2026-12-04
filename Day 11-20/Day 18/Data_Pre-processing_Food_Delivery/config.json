@@ -1,0 +1,10 @@
+{
+    "dataset_size": 30000,
+    "input_file": "data/food_delivery.csv",
+    "output_dir": "output",
+    "target": "delivery_time_minutes",
+    "test_size": 0.2,
+    "random_state": 42,
+    "outlier_factor": 1.5,
+    "min_category_frequency": 10
+}
