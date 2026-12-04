@@ -1,0 +1,10 @@
+{
+    "dataset_path": "../Data_Pre-processing_Food_Delivery/data/food_delivery.csv",
+    "output_dir": "output",
+    "charts_dir": "output/charts",
+    "target": "delivery_time_minutes",
+    "sample_size": 5000,
+    "random_state": 42,
+    "histogram_bins": 30,
+    "figure_dpi": 150
+}

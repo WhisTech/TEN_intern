@@ -1,20 +1,18 @@
 
 import json
 import time
+from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
-
-from pathlib import Path
 from scipy.sparse import csr_matrix, save_npz
-
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 BASE_DIR = Path(__file__).resolve().parent
 
