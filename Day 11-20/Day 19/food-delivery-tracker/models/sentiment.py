@@ -1,7 +1,13 @@
 import time
+
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+)
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
@@ -45,9 +51,9 @@ def train_and_evaluate(csv_path, random_state=42, test_size=0.2):
 
     labels = sorted(df["sentiment"].unique())
     return {
-        "records": int(len(df)),
-        "train_records": int(len(X_train)),
-        "test_records": int(len(X_test)),
+        "records": len(df),
+        "train_records": len(X_train),
+        "test_records": len(X_test),
         "accuracy": float(accuracy_score(y_test, predictions)),
         "macro_f1": float(f1_score(y_test, predictions, average="macro")),
         "confusion_matrix": confusion_matrix(y_test, predictions, labels=labels).tolist(),

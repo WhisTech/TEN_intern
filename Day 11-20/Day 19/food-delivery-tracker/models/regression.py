@@ -1,4 +1,5 @@
 import time
+
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression
@@ -53,9 +54,9 @@ def train_and_evaluate(csv_path, random_state=42, test_size=0.2):
 
     mse = mean_squared_error(y_test, predictions)
     return {
-        "records": int(len(df)),
-        "train_records": int(len(X_train)),
-        "test_records": int(len(X_test)),
+        "records": (len(df)),
+        "train_records": (len(X_train)),
+        "test_records": (len(X_test)),
         "mae_minutes": float(mean_absolute_error(y_test, predictions)),
         "mse": float(mse),
         "rmse_minutes": float(mse ** 0.5),
