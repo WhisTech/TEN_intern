@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]   # tests run on EVERY push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - name: Install (CPU-only torch keeps CI fast)
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Tests
+        run: PYTHONPATH=src python -m pytest
+      - name: Security scan (bandit)
+        run: python -m bandit -q -r src -ll
+      - name: Dependency audit
+        run: python -m pip_audit -r requirements.txt
+        continue-on-error: true   # advisory: upstream CVEs should not block unrelated pushes
+      - name: 60k smoke run + timings
+        run: PYTHONPATH=src python -m portal all --synthetic --stub --records 60000
+      - uses: actions/upload-artifact@v4
+        with: { name: timings, path: reports/summary.json }
