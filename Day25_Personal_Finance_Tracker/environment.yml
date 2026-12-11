@@ -1,0 +1,9 @@
+name: day25-finance
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - jupyterlab
+  - pytest

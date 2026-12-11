@@ -1,0 +1,4 @@
+[tracker]
+records = 65000
+seed = 42
+currency = "INR"
