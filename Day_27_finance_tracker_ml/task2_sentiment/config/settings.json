@@ -1,0 +1,19 @@
+{
+  "n_records": 75000,
+  "seed": 42,
+  "test_size": 0.2,
+  "min_records": 50,
+  "max_records": 1000000,
+  "max_input_mb": 200,
+  "max_text_chars": 1000,
+  "min_per_class": 5,
+  "model": "both",
+  "tfidf_max_features": 20000,
+  "svm_c": 1.0,
+  "tree_max_features": 3000,
+  "tree_max_depth": 30,
+  "tree_min_samples_leaf": 5,
+  "label_noise": 0.03,
+  "output_dir": "outputs",
+  "log_level": "INFO"
+}

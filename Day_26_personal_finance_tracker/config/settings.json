@@ -1,0 +1,9 @@
+{
+  "n_rows": 70000,
+  "test_size": 0.2,
+  "random_state": 42,
+  "outlier_lower_quantile": 0.01,
+  "outlier_upper_quantile": 0.99,
+  "input_path": "data/sample_transactions.csv",
+  "output_dir": "outputs"
+}

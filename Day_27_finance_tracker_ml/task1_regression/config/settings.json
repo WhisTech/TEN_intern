@@ -1,0 +1,10 @@
+{
+  "n_records": 75000,
+  "seed": 42,
+  "test_size": 0.2,
+  "min_records": 50,
+  "max_records": 1000000,
+  "max_input_mb": 200,
+  "output_dir": "outputs",
+  "log_level": "INFO"
+}
