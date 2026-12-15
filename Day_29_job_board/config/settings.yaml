@@ -1,0 +1,5 @@
+records: 85000
+seed: 29
+output_csv: data/jobs.csv
+report_json: data/pipeline_report.json
+batch_size: 10000

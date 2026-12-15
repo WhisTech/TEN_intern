@@ -1,0 +1,21 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: job-board-day29
+          auto-activate-base: false
+      - name: Install project
+        shell: bash -el {0}
+        run: python -m pip install -e .
+      - name: Run tests
+        shell: bash -el {0}
+        run: pytest -q
