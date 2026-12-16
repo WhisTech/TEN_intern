@@ -1,0 +1,81 @@
+{
+  "validation": {
+    "row_count": 90180,
+    "column_count": 14,
+    "duplicate_job_ids": 180,
+    "null_ratios": {
+      "company_size": 0.01,
+      "salary_min_usd": 0.01498
+    }
+  },
+  "cleaning": {
+    "rows_before_dedup": 90180,
+    "rows_after_dedup": 90000,
+    "duplicates_removed": 180,
+    "inverted_salaries_fixed": 383,
+    "outliers_clipped_by_col": {
+      "salary_min_usd": 1335,
+      "salary_max_usd": 1649,
+      "applicant_count": 751,
+      "days_open": 0
+    }
+  },
+  "splits": {
+    "train_shape": [
+      63000,
+      26
+    ],
+    "val_shape": [
+      13500,
+      26
+    ],
+    "test_shape": [
+      13500,
+      26
+    ],
+    "train_positive_rate": 0.4114,
+    "val_positive_rate": 0.4114,
+    "test_positive_rate": 0.4114
+  },
+  "timings": {
+    "total_duration_sec": 3.5945,
+    "stages": [
+      {
+        "stage": "1_load_config",
+        "duration_sec": 0.001,
+        "records_processed": 0,
+        "throughput_rows_per_sec": 0.0
+      },
+      {
+        "stage": "2_generate_raw_dataset",
+        "duration_sec": 1.1875,
+        "records_processed": 90000,
+        "throughput_rows_per_sec": 75789.47
+      },
+      {
+        "stage": "3_validate_inputs",
+        "duration_sec": 0.0814,
+        "records_processed": 90180,
+        "throughput_rows_per_sec": 1107862.41
+      },
+      {
+        "stage": "4_clean_outliers_and_engineer",
+        "duration_sec": 0.1078,
+        "records_processed": 90180,
+        "throughput_rows_per_sec": 836549.17
+      },
+      {
+        "stage": "5_split_and_encode",
+        "duration_sec": 0.8366,
+        "records_processed": 90000,
+        "throughput_rows_per_sec": 107578.29
+      },
+      {
+        "stage": "6_save_processed_artifacts",
+        "duration_sec": 1.3784,
+        "records_processed": 90000,
+        "throughput_rows_per_sec": 65293.09
+      }
+    ]
+  }
+}

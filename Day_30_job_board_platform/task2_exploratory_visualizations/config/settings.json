@@ -1,0 +1,47 @@
+{
+  "project": {
+    "name": "Job Board Platform - Exploratory Data Visualizations",
+    "version": "1.0.0",
+    "random_seed": 42
+  },
+  "data": {
+    "num_records": 90000,
+    "raw_path": "artifacts/raw_job_postings_90k.csv",
+    "charts_dir": "artifacts/charts"
+  },
+  "validation": {
+    "min_rows": 10,
+    "required_columns": [
+      "job_id",
+      "role_category",
+      "experience_level",
+      "employment_type",
+      "remote_policy",
+      "location_tier",
+      "company_size",
+      "salary_min_usd",
+      "salary_max_usd",
+      "years_experience_req",
+      "skills_count",
+      "applicant_count",
+      "days_open",
+      "hired_flag"
+    ]
+  },
+  "visualization": {
+    "dpi": 150,
+    "style": "whitegrid",
+    "palette": "viridis",
+    "kde_sample_cap": 30000,
+    "numeric_columns": [
+      "salary_min_usd",
+      "salary_max_usd",
+      "salary_midpoint_usd",
+      "years_experience_req",
+      "skills_count",
+      "applicant_count",
+      "days_open",
+      "hired_flag"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+name: Day 30 Task 2 CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run security checks
+        run: python scripts/security_check.py
+      - name: Run unit and edge-case tests
+        run: python -m unittest discover -s tests -v
+      - name: Run 90,000-record visualization pipeline
+        run: python -m src.main

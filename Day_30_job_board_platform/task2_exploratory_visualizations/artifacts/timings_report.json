@@ -1,0 +1,41 @@
+{
+  "validation": {
+    "row_count": 90180,
+    "column_count": 14
+  },
+  "charts_generated": [
+    "01_correlation_matrices.png",
+    "02_feature_heatmaps_role_experience.png",
+    "03_distribution_curves_multi_panel.png",
+    "04_experience_salary_hexbin_density.png"
+  ],
+  "timings": {
+    "total_duration_sec": 7.442,
+    "stages": [
+      {
+        "stage": "1_load_config",
+        "duration_sec": 0.0011,
+        "records_processed": 0,
+        "throughput_rows_per_sec": 0.0
+      },
+      {
+        "stage": "2_generate_raw_dataset",
+        "duration_sec": 0.9888,
+        "records_processed": 90000,
+        "throughput_rows_per_sec": 91019.42
+      },
+      {
+        "stage": "3_validate_inputs",
+        "duration_sec": 0.0028,
+        "records_processed": 90180,
+        "throughput_rows_per_sec": 32207142.86
+      },
+      {
+        "stage": "4_render_and_save_charts",
+        "duration_sec": 6.4477,
+        "records_processed": 90180,
+        "throughput_rows_per_sec": 13986.38
+      }
+    ]
+  }
+}

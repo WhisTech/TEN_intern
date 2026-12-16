@@ -1,0 +1,111 @@
+{
+  "project": {
+    "name": "Job Board Platform - Tabular Pre-processing",
+    "version": "1.0.0",
+    "random_seed": 42
+  },
+  "data": {
+    "num_records": 90000,
+    "raw_path": "artifacts/raw_job_postings_90k.csv",
+    "output_dir": "artifacts/processed",
+    "target_column": "hired_flag",
+    "id_column": "job_id"
+  },
+  "validation": {
+    "min_rows": 10,
+    "max_missing_ratio": 0.35,
+    "required_columns": [
+      "job_id",
+      "role_category",
+      "experience_level",
+      "employment_type",
+      "remote_policy",
+      "location_tier",
+      "company_size",
+      "salary_min_usd",
+      "salary_max_usd",
+      "years_experience_req",
+      "skills_count",
+      "applicant_count",
+      "days_open",
+      "hired_flag"
+    ],
+    "numeric_bounds": {
+      "salary_min_usd": [
+        15000,
+        600000
+      ],
+      "salary_max_usd": [
+        20000,
+        900000
+      ],
+      "years_experience_req": [
+        0,
+        40
+      ],
+      "skills_count": [
+        1,
+        50
+      ],
+      "applicant_count": [
+        0,
+        50000
+      ],
+      "days_open": [
+        1,
+        365
+      ]
+    }
+  },
+  "outliers": {
+    "method": "iqr_clip",
+    "iqr_multiplier": 1.5,
+    "columns": [
+      "salary_min_usd",
+      "salary_max_usd",
+      "applicant_count",
+      "days_open"
+    ]
+  },
+  "features": {
+    "numeric_columns": [
+      "salary_min_usd",
+      "salary_max_usd",
+      "salary_spread_usd",
+      "salary_midpoint_usd",
+      "years_experience_req",
+      "skills_count",
+      "applicant_count",
+      "days_open",
+      "applicants_per_day"
+    ],
+    "ordinal_columns": {
+      "experience_level": [
+        "Entry",
+        "Mid",
+        "Senior",
+        "Lead",
+        "Executive"
+      ],
+      "company_size": [
+        "1-50",
+        "51-200",
+        "201-1000",
+        "1001-5000",
+        "5000+"
+      ]
+    },
+    "nominal_columns": [
+      "role_category",
+      "employment_type",
+      "remote_policy",
+      "location_tier"
+    ]
+  },
+  "split": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "stratify": true
+  }
+}
